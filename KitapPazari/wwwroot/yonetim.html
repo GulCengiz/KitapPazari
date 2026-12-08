@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIBRÉA</title>
+<style>
+:root{--n:#0e1d2f;--n2:#1d3654;--cr:#f7f0e6;--c:#fffaf3;--g:#d9b98c;--t:#2a2118;--m:#7a6d60;--b:#e7dccd;--r:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cr);color:var(--t);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+button,input,select{font-family:inherit;font-size:14px}
+.sr,h2,h3{font-family:Georgia,"Times New Roman",serif}
+header{background:var(--n);display:flex;align-items:center;gap:28px;padding:14px 40px;flex-wrap:wrap;border-bottom:1px solid #3a4d66;position:sticky;top:0;z-index:5}
+.logo{font:400 28px Georgia,serif;letter-spacing:.18em;color:var(--cr);cursor:pointer}
+nav{display:flex;gap:22px;flex:1;flex-wrap:wrap}
+nav a{color:#e9dfd0;cursor:pointer;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a.on,nav a:hover{border-color:var(--g)}
+.cart{background:none;border:1px solid var(--g);color:var(--g);padding:6px 16px;border-radius:20px;cursor:pointer}
+.hero{background:linear-gradient(120deg,var(--n) 45%,var(--n2));color:var(--cr);padding:56px 40px 64px}
+.hero small{letter-spacing:.3em;font-size:12px;color:var(--g);display:block;margin-bottom:10px}
+.hero h1{font:400 clamp(48px,9vw,96px) Georgia,serif;letter-spacing:.14em;margin:0}
+.hero p{font:italic 22px Georgia,serif;margin:6px 0 24px}
+.hero form{display:flex;gap:10px;flex-wrap:wrap}
+.hero input{padding:10px 16px;border-radius:24px;border:0;min-width:260px}
+.bt{background:var(--g);color:var(--n);border:0;padding:10px 22px;border-radius:24px;cursor:pointer;font-weight:600}
+.bt:focus-visible,.cart:focus-visible,nav a:focus-visible,.add:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.stats{display:flex;gap:44px;flex-wrap:wrap;padding:20px 40px;background:var(--c);border-bottom:1px solid var(--b)}
+.stats b{font:700 28px Georgia,serif;color:var(--n)}.stats span{display:block;color:var(--m);font-size:13px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;max-width:1200px;margin:0 auto;padding:30px 40px 0}
+.how div{border-top:2px solid var(--g);padding-top:10px}.how h3{margin:0 0 4px;font-size:18px}.how p{margin:0;color:var(--m)}
+.w{max-width:1200px;margin:0 auto;padding:0 40px 40px}
+.st{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:400;margin:36px 0 18px}
+.st:after{content:"";flex:1;height:1px;background:var(--m);opacity:.4}
+.cats{display:flex;flex-wrap:wrap}
+.cat{background:none;border:0;border-right:1px solid var(--b);padding:10px 26px;cursor:pointer;color:var(--t)}
+.cat.on{color:var(--n);font-weight:700;border-bottom:2px solid var(--g)}
+.srt{display:flex;justify-content:flex-end;margin:-6px 0 12px;color:var(--m);gap:8px;align-items:center}
+.srt select{padding:6px;border:1px solid var(--b);border-radius:6px;background:var(--c)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.k{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.cv{position:relative;overflow:hidden;width:128px;height:186px;margin:0 auto 10px;border-radius:3px;padding:14px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--g);font:700 16px Georgia,serif;box-shadow:3px 4px 10px #0003}
+.cv span{font-size:12px;margin-bottom:8px}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k b{font-size:15px}.m{color:var(--m);font-size:13px}.cp{cursor:pointer}
+.f{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.pr{font:700 18px Georgia,serif}
+.bd{font-size:12px;padding:2px 10px;border-radius:10px;background:var(--g);color:var(--n)}.bd.i{background:#cfd6dd}
+.add{margin-top:8px;background:var(--n);color:var(--cr);border:0;border-radius:20px;padding:8px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hv{position:relative;height:310px;min-width:240px}
+.hv .cv{position:absolute;margin:0;width:150px;height:218px;box-shadow:6px 10px 24px #0007}
+.hv .cv:nth-child(1){left:4%;top:44px;transform:rotate(-9deg)}
+.hv .cv:nth-child(2){left:33%;top:8px;transform:rotate(2deg);z-index:2}
+.hv .cv:nth-child(3){left:62%;top:50px;transform:rotate(11deg)}
+.ghost{background:none;border:1px solid var(--g);color:var(--g)}
+.cc{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.ct{cursor:pointer;text-align:left;border:1px solid var(--b);background:var(--c);border-radius:12px;padding:0;overflow:hidden;color:var(--t)}
+.ct.on{outline:2px solid var(--g)}
+.ct i{display:block;height:68px;font:400 38px/68px Georgia,serif;font-style:normal;color:var(--g);text-align:center;background:var(--n)}
+.ct div{padding:10px 12px}.ct b{display:block}.ct span{font-size:12px;color:var(--m)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hv{display:none}}
+footer{background:var(--n);color:#cfc6b8;padding:30px 40px;margin-top:20px;display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
+footer .logo{font-size:22px}footer p{margin:6px 0 0;max-width:420px;font-size:13px}
+footer a{color:var(--g);cursor:pointer;display:block;font-size:14px}
+#sp{position:fixed;top:0;right:0;width:380px;max-width:100%;height:100%;background:var(--c);box-shadow:-6px 0 24px #0004;padding:20px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:9}
+#sp.o{transform:none}
+#sp label{display:flex;flex-direction:column;font-size:12px;color:var(--m);margin:8px 0}
+#sp select{padding:8px;border:1px solid var(--b);border-radius:6px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--b)}
+.q button{width:26px;border:1px solid var(--b);background:none;border-radius:4px;cursor:pointer}
+.md{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:15;padding:16px}.md.o{display:flex}
+.mb{background:var(--c);max-width:640px;width:100%;max-height:90vh;overflow:auto;border-radius:12px;padding:22px;position:relative}
+.x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--t)}
+.dg{display:flex;gap:18px;flex-wrap:wrap}.dg .cv{margin:0}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--b)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:6px;background:var(--n);color:#fff;display:none;z-index:20;max-width:90%}
+@media(max-width:700px){header,.hero,.stats,footer{padding-left:16px;padding-right:16px}.w,.how{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" onclick="git('ana')">LIBRÉA</div>
+<nav>
+<a data-k="ana" onclick="git('ana')">Ana Sayfa</a>
+<a onclick="document.getElementById('kts')?.scrollIntoView({behavior:'smooth'})">Kategoriler</a>
+<a data-k="yeni" onclick="git('yeni')">Yeni Kitaplar</a>
+<a data-k="ikinci" onclick="git('ikinci')">İkinci El Kitaplar</a>
+<a data-k="yazar" onclick="git('yazar')">Yazarlar</a>
+<a href="yonetim.html">Yönetim</a>
+</nav>
+<button class="cart" onclick="panel()">Sepet (<span id="adet">0</span>)</button>
+</header>
+<main id="v"></main>
+<footer>
+<div><div class="logo">LIBRÉA</div><p>Yeni ve ikinci el kitapların buluştuğu pazar yeri. Okuduğun kitabı sat, aradığın kitabı uygun fiyata bul. ASP.NET Core Web API ve SQL Server ile geliştirilmiştir.</p></div>
+<div><a onclick="git('ana');scrollTo(0,0)">Ana Sayfa</a><a onclick="git('yeni');scrollTo(0,0)">Yeni Kitaplar</a><a onclick="git('ikinci');scrollTo(0,0)">İkinci El Kitaplar</a><a onclick="git('yazar');scrollTo(0,0)">Yazarlar</a><a href="/swagger">API Belgeleri (Swagger)</a></div>
+</footer>
+<aside id="sp" aria-label="Sepet"></aside>
+<div class="md" id="md" onclick="if(event.target===this)this.classList.remove('o')"><div class="mb" id="mc"></div></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=n=>Number(n).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';
+function toast(m,e){const t=$('#toast');t.textContent=m;t.style.background=e?'var(--r)':'';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4500)}
+async function api(path,opt={}){
+  const r=await fetch('/api/'+path,{headers:{'Content-Type':'application/json'},...opt});
+  const tx=await r.text();let d=tx;try{d=tx?JSON.parse(tx):null}catch{}
+  if(!r.ok){const m=typeof d==='string'?d:(d&&d.errors?Object.values(d.errors).flat().join(' '):'');throw new Error(m||'Hata '+r.status)}
+  return d}
+let S={v:'ana',kat:'',q:'',s:'yeni'},sepet=[],KB={},liste=[];
+try{sepet=JSON.parse(localStorage.getItem('sepet')||'[]')}catch{}
+function kaydet(){try{localStorage.setItem('sepet',JSON.stringify(sepet))}catch{}$('#adet').textContent=sepet.reduce((a,x)=>a+x.adet,0)}
+const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const kapak=(t,isbn)=>{const h=hue(t);return `<div class="cv" style="background:linear-gradient(150deg,hsl(${h},38%,26%),hsl(${(h+30)%360},42%,11%))"><span>✦</span>${esc(t)}${isbn?`<img src="kapaklar/${esc(isbn)}.jpg" alt="${esc(t)} kapağı" onerror="this.remove()">`:''}</div>`};
+const kart=i=>{const b=KB[i.kitapId]||{},bd=i.durum==='Yeni';return `<div class="k"><div class="cp" onclick="detay(${i.kitapId})">${kapak(i.kitap,b.isbn)}</div><b class="cp" onclick="detay(${i.kitapId})">${esc(i.kitap)}</b><span class="m">${esc(b.y||'Yazar bilgisi yok')}</span><span class="m">Satıcı: ${esc(i.satici)}</span>
+<div class="f"><span class="pr">${fm(i.fiyat)}</span><span class="bd ${bd?'':'i'}">${bd?'Yeni':'İkinci El'}</span></div><span class="m">Stok: ${i.stok}</span><button class="add" onclick="ekle(${i.id})">Sepete ekle</button></div>`};
+const sira={yeni:(a,b)=>new Date(b.olusturmaTarihi)-new Date(a.olusturmaTarihi),art:(a,b)=>a.fiyat-b.fiyat,azal:(a,b)=>b.fiyat-a.fiyat};
+function git(v){S.v=v;if(v==='ana'){S.kat='';S.q=''}ciz().catch(x=>toast(x.message,1))}
+async function ciz(){
+  document.querySelectorAll('nav a[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===S.v));
+  if(S.v==='yazar')return yazarlar();
+  const [k,kitap,yaz]=await Promise.all([api('Kategori'),api('Kitap'),api('Yazar')]);
+  kitap.forEach(x=>KB[x.id]={y:(x.yazarlar||[]).join(', '),isbn:x.isbn});
+  const p=new URLSearchParams({aktif:'true'});if(S.q)p.set('baslik',S.q);if(S.kat)p.set('kategoriId',S.kat);
+  const tumL=await api('Ilan?aktif=true');let l=(S.q||S.kat)?await api('Ilan?'+p):tumL;const say={};tumL.forEach(i=>say[i.kategori]=(say[i.kategori]||0)+1);const vt=[...new Map([...l].sort(sira.yeni).map(i=>[i.kitapId,i])).values()].slice(0,3);
+  if(S.v==='yeni')l=l.filter(i=>i.durum==='Yeni');if(S.v==='ikinci')l=l.filter(i=>i.durum!=='Yeni');
+  liste=l;
+  const sade=S.v==='ana'&&!S.kat&&!S.q,bas={ana:'Tüm Kitaplar',yeni:'Yeni Kitaplar',ikinci:'İkinci El Kitaplar'}[S.v];
+  const sec=(t,a)=>a.length?`<h2 class="st">${t}</h2><div class="g">${a.map(kart).join('')}</div>`:'';
+  const op=(v,t)=>`<option value="${v}" ${S.s===v?'selected':''}>${t}</option>`;
+  $('#v').innerHTML=`<section class="hero"><div><small>HER KİTAP, YENİ BİR YOLCULUK.</small><h1>LIBRÉA</h1><p>Keşfet. Oku. Paylaş.</p>
+<form onsubmit="event.preventDefault();S.q=this.q.value;ciz()"><input name="q" value="${esc(S.q)}" placeholder="Kitap adı ara" aria-label="Kitap adı ara"><button class="bt">Ara</button><button type="button" class="bt ghost" onclick="document.getElementById('tum').scrollIntoView({behavior:'smooth'})">Alışverişe başla</button></form></div>
+<div class="hv" aria-hidden="true">${vt.map(i=>kapak(i.kitap,(KB[i.kitapId]||{}).isbn)).join('')}</div></section>
+${sade?`<div class="stats"><div><b>${kitap.length}</b><span>Kitap</span></div><div><b>${yaz.length}</b><span>Yazar</span></div><div><b>${k.length}</b><span>Kategori</span></div><div><b>${tumL.length}</b><span>Aktif ilan</span></div></div>
+<div class="how"><div><h3>Kitabını ilan et</h3><p>Okuduğun kitabı fiyat ve durum bilgisiyle satışa çıkar.</p></div><div><h3>Ara ve seç</h3><p>Kategori, fiyat ve duruma göre yeni ya da ikinci el kitabı bul.</p></div><div><h3>Siparişini ver</h3><p>Sepete ekle, adresini seç, siparişini tek adımda tamamla.</p></div></div>`:''}
+<div class="w"><h2 class="st" id="kts">Popüler Kategoriler</h2><div class="cc"><button class="ct ${S.kat?'':'on'}" onclick="S.kat='';ciz()"><i>✦</i><div><b>Tümü</b><span>${tumL.length} ilan</span></div></button>${k.map(x=>`<button class="ct ${S.kat==x.id?'on':''}" onclick="S.kat=${x.id};ciz()"><i style="background:linear-gradient(150deg,hsl(${hue(x.ad)},38%,26%),hsl(${(hue(x.ad)+30)%360},42%,12%))">${esc(x.ad[0])}</i><div><b>${esc(x.ad)}</b><span>${say[x.ad]||0} ilan</span></div></button>`).join('')}</div>
+${sade?sec('Yeni Gelenler',[...l].sort(sira.yeni).slice(0,5))+sec('İkinci El Fırsatları',l.filter(i=>i.durum!=='Yeni').sort(sira.art).slice(0,5)):''}
+<h2 class="st" id="tum">${bas}</h2><div class="srt"><label for="sr">Sırala</label><select id="sr" onchange="S.s=this.value;ciz()">${op('yeni','En yeni')}${op('art','Fiyat: düşükten yükseğe')}${op('azal','Fiyat: yüksekten düşüğe')}</select></div>
+<div class="g">${l.length?[...l].sort(sira[S.s]).map(kart).join(''):'<p>Bu aramaya uygun kitap bulunamadı. Başka bir kategori seçin veya aramayı temizleyin.</p>'}</div></div>`;
+}
+async function detay(id){
+  const d=await api('Kitap/'+id),ils=liste.filter(i=>i.kitapId===id);
+  $('#mc').innerHTML=`<button class="x" onclick="$('#md').classList.remove('o')" aria-label="Kapat">✕</button><div class="dg">${kapak(d.baslik,d.isbn)}<div style="flex:1;min-width:200px"><h2 style="margin:0 0 4px">${esc(d.baslik)}</h2><div class="m">${esc((d.yazarlar||[]).join(', '))}</div><p>${esc(d.aciklama||'')}</p><div class="m">${esc(d.kategori)} · ${esc(d.yayinevi)} · ${d.yayinYili} · ${d.sayfaSayisi} sayfa<br>ISBN: ${esc(d.isbn||'-')}</div></div></div>
+<h3>Satıştaki ilanlar</h3>${ils.length?ils.map(i=>`<div class="rw"><span>${esc(i.satici)} <span class="bd ${i.durum==='Yeni'?'':'i'}">${esc(i.durum)}</span></span><b>${fm(i.fiyat)}</b><button class="bt" onclick="ekle(${i.id})">Sepete ekle</button></div>`).join(''):'<p class="m">Bu kitap için şu an aktif ilan yok.</p>'}`;
+  $('#md').classList.add('o');
+}
+async function yazarlar(){
+  const y=await api('Yazar'),k=await Promise.all(y.map(a=>api(`Yazar/${a.id}/kitaplar`)));
+  $('#v').innerHTML=`<div class="w"><h2 class="st">Yazarlar</h2><div class="g">${y.length?y.map((a,i)=>`<div class="k"><b>${esc(a.ad+' '+a.soyad)}</b><span class="m">${esc(a.biyografi||'')}</span><span class="m">Kitaplar: ${esc(k[i].map(b=>b.baslik).join(', ')||'henüz yok')}</span></div>`).join(''):'<p>Henüz yazar eklenmemiş.</p>'}</div></div>`;
+}
+function ekle(id){
+  const i=liste.find(x=>x.id===id),s=sepet.find(x=>x.id===id);
+  if(s){if(s.adet>=i.stok)return toast('Stokta bu kadar kitap yok.',1);s.adet++}
+  else sepet.push({id,kitap:i.kitap,fiyat:i.fiyat,stok:i.stok,adet:1});
+  kaydet();toast(`"${i.kitap}" sepete eklendi.`);
+}
+function adetDeg(id,d){const s=sepet.find(x=>x.id===id);s.adet+=d;
+  if(s.adet<1)sepet=sepet.filter(x=>x.id!==id);else if(s.adet>s.stok){s.adet=s.stok;toast('Stok sınırına ulaştınız.',1)}
+  kaydet();panel(true)}
+async function panel(ac){
+  const p=$('#sp');if(!ac&&p.classList.contains('o'))return p.classList.remove('o');
+  const ku=await api('Kullanici').catch(()=>[]);
+  const top=sepet.reduce((a,x)=>a+x.fiyat*x.adet,0);
+  p.innerHTML=`<div class="row"><b class="sr" style="font-size:20px">Sepetim</b><button class="q" style="border:0;background:none;cursor:pointer;font-size:18px;color:var(--t)" onclick="$('#sp').classList.remove('o')" aria-label="Kapat">✕</button></div>
+  ${sepet.length?sepet.map(x=>`<div class="row"><div><b>${esc(x.kitap)}</b><div class="m">${fm(x.fiyat)}</div></div><div class="q"><button onclick="adetDeg(${x.id},-1)">−</button> ${x.adet} <button onclick="adetDeg(${x.id},1)">+</button></div></div>`).join('')+
+  `<p class="pr">Toplam: ${fm(top)}</p><label>Sipariş veren<select id="al" onchange="adresYukle()"><option value="">Seçin</option>${ku.map(u=>`<option value="${u.id}">${esc(u.ad+' '+u.soyad)}</option>`).join('')}</select></label>
+  <label>Teslimat adresi<select id="ad"><option value="">Önce kullanıcı seçin</option></select></label><button class="bt" style="width:100%;margin-top:10px" onclick="siparis()">Siparişi tamamla</button>`:'<p>Sepetiniz boş. Beğendiğiniz kitabı "Sepete ekle" ile buraya ekleyin.</p>'}`;
+  p.classList.add('o');
+}
+async function adresYukle(){const a=$('#al').value;$('#ad').innerHTML='<option value="">Önce kullanıcı seçin</option>';if(!a)return;
+  const l=await api('Adres?kullaniciId='+a);$('#ad').innerHTML=l.length?l.map(x=>`<option value="${x.id}">${esc(x.baslik+' - '+x.sehir)}</option>`).join(''):'<option value="">Bu kullanıcının adresi yok</option>'}
+async function siparis(){
+  const al=$('#al').value,ad=$('#ad').value;if(!al||!ad)return toast('Sipariş veren kullanıcıyı ve teslimat adresini seçin.',1);
+  try{const r=await api('Siparis',{method:'POST',body:JSON.stringify({aliciId:+al,adresId:+ad,kalemler:sepet.map(x=>({ilanId:x.id,adet:x.adet}))})});
+    sepet=[];kaydet();$('#sp').classList.remove('o');toast(`Siparişiniz alındı. Toplam: ${fm(r.toplamTutar)}`);ciz()}catch(x){toast(x.message,1)}}
+kaydet();git('ana');
+</script>
+</body>
+</html>
