@@ -11,6 +11,7 @@ namespace KitapPazari.Controllers
     [ApiController]
     public class IlanController : ControllerBase
     {
+    //eklendi
         private readonly IRepository<Ilan> _ilanRepository;
         private readonly IRepository<Kitap> _kitapRepository;
         private readonly IRepository<Kullanici> _kullaniciRepository;
